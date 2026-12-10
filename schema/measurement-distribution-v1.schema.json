@@ -1,0 +1,175 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "garden-benchmark/measurement-distribution-v1",
+ "title": "忆阻器实测分布（对齐用）v1",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "record_id",
+  "technology",
+  "n_devices",
+  "n_cycles",
+  "conductance_range",
+  "set_reset_asymmetry",
+  "drift",
+  "read_noise",
+  "data_source",
+  "provenance"
+ ],
+ "properties": {
+  "record_id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_.-]+$"
+  },
+  "technology": {
+   "type": "string",
+   "enum": [
+    "HfO2_RRAM",
+    "PCM_GST",
+    "Ag_SiO2_diffusion",
+    "NbOx_Mott",
+    "perovskite",
+    "other"
+   ]
+  },
+  "n_devices": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "n_cycles": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "conductance_range": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "G_min_S",
+    "G_max_S"
+   ],
+   "properties": {
+    "G_min_S": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "G_max_S": {
+     "type": "number"
+    }
+   }
+  },
+  "set_reset_asymmetry": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "up_down",
+    "dw_min_S",
+    "dw_min_std_S"
+   ],
+   "properties": {
+    "up_down": {
+     "type": "number"
+    },
+    "dw_min_S": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "dw_min_std_S": {
+     "type": "number",
+     "minimum": 0
+    }
+   }
+  },
+  "drift": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "model",
+    "nu",
+    "sigma_nu"
+   ],
+   "properties": {
+    "model": {
+     "type": "string",
+     "enum": [
+      "power_law",
+      "none"
+     ]
+    },
+    "nu": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "sigma_nu": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   }
+  },
+  "read_noise": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "model",
+    "sigma_rel"
+   ],
+   "properties": {
+    "model": {
+     "type": "string",
+     "enum": [
+      "gaussian",
+      "none"
+     ]
+    },
+    "sigma_rel": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   }
+  },
+  "data_source": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "grade",
+    "citation"
+   ],
+   "properties": {
+    "grade": {
+     "enum": [
+      "A",
+      "B",
+      "C",
+      "EXAMPLE"
+     ]
+    },
+    "citation": {
+     "type": "string",
+     "minLength": 4
+    }
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "prereg_commit",
+    "raw_sha256"
+   ],
+   "properties": {
+    "prereg_commit": {
+     "type": "string"
+    },
+    "raw_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  }
+ }
+}
