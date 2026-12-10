@@ -1,0 +1,32 @@
+{
+ "record_id": "example-placeholder-001",
+ "technology": "HfO2_RRAM",
+ "n_devices": 10,
+ "n_cycles": 1000,
+ "conductance_range": {
+  "G_min_S": 1e-06,
+  "G_max_S": 0.0001
+ },
+ "set_reset_asymmetry": {
+  "up_down": 0.15,
+  "dw_min_S": 1e-08,
+  "dw_min_std_S": 3e-09
+ },
+ "drift": {
+  "model": "power_law",
+  "nu": 0.02,
+  "sigma_nu": 0.005
+ },
+ "read_noise": {
+  "model": "gaussian",
+  "sigma_rel": 0.01
+ },
+ "data_source": {
+  "grade": "EXAMPLE",
+  "citation": "占位示例（非实测），仅演示 schema 用法"
+ },
+ "provenance": {
+  "prereg_commit": "0000000000000000000000000000000000000000",
+  "raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+ }
+}
